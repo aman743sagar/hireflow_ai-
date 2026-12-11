@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "HireFlow AI API",
+    "description": "CRUD requests for jobs and candidates, plus workspace endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "jobId", "value": "REPLACE_WITH_JOB_ID" },
+    { "key": "candidateId", "value": "REPLACE_WITH_CANDIDATE_ID" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Jobs", "item": [
+      { "name": "Get all jobs", "request": { "method": "GET", "url": "{{baseUrl}}/jobs" } },
+      { "name": "Create job", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"title\": \"Frontend Developer\",\n  \"department\": \"Engineering\",\n  \"location\": \"Remote\",\n  \"description\": \"Build React interfaces\",\n  \"status\": \"Open\"\n}"}, "url": "{{baseUrl}}/jobs" } },
+      { "name": "Update job", "request": { "method": "PATCH", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"status\": \"On Hold\"\n}"}, "url": "{{baseUrl}}/jobs/{{jobId}}" } },
+      { "name": "Delete job", "request": { "method": "DELETE", "url": "{{baseUrl}}/jobs/{{jobId}}" } }
+    ]},
+    { "name": "Candidates", "item": [
+      { "name": "Get all candidates", "request": { "method": "GET", "url": "{{baseUrl}}/candidates" } },
+      { "name": "Search candidates", "request": { "method": "GET", "url": "{{baseUrl}}/candidates?search=asha&stage=Applied" } },
+      { "name": "Create candidate", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"phone\": \"9876543210\",\n  \"jobTitle\": \"Frontend Developer\",\n  \"stage\": \"Applied\",\n  \"availableFrom\": \"2026-12-20\",\n  \"notes\": \"Strong React fundamentals\"\n}"}, "url": "{{baseUrl}}/candidates" } },
+      { "name": "Update candidate", "request": { "method": "PATCH", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"stage\": \"Interview\"\n}"}, "url": "{{baseUrl}}/candidates/{{candidateId}}" } },
+      { "name": "Delete candidate", "request": { "method": "DELETE", "url": "{{baseUrl}}/candidates/{{candidateId}}" } }
+    ]}
+  ]
+}

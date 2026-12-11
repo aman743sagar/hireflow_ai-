@@ -1,0 +1,8 @@
+name,email,phone,jobTitle,stage,availableFrom
+"  Rahul Sharma  ",RAHUL@EXAMPLE.COM,9876543210,React Developer,short listed,2026-12-15
+Priya Verma,priya@example.com,+91 98765 43210,Backend Developer,Applied,2026-12-20
+Rahul Sharma,rahul@example.com,9876543210,React Developer,Interview,2026-12-18
+"  Aman Singh ",aman@example.com,,Frontend Developer,screening,2026-12-22
+Neha Gupta,neha@example.com,9123456780,React Developer,Selected,2026-12-12
+Invalid Candidate,not-an-email,9000000000,Backend Developer,Applied,
+Karan Mehta,karan@example.com,9988776655,Frontend Developer,In Review,2026-12-30
